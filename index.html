@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castellano con Salma</title>
+<style>
+:root{color-scheme:light;--ink:#222449;--muted:#585975;--purple:#254dac;--line:#dbe4fa;--lav:#eaf0ff}
+*{box-sizing:border-box}body{margin:0;background:#f4f7ff;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #446ad3;outline-offset:4px}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1120px;margin:auto;padding-inline:24px}.bar{height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:1.13rem}.mark{display:inline-grid;place-items:center;background:var(--purple);color:white;border-radius:12px;width:40px;height:40px;margin-right:8px}.secondary,.primary,.option{border-radius:13px;font-weight:750;padding:10px 16px}.secondary{background:white;color:var(--purple);border:1px solid var(--line)}.primary{background:var(--purple);color:white;border:1px solid var(--purple)}.primary:disabled{opacity:.55;cursor:default}.hero{position:relative;overflow:hidden;margin:32px 0 24px;padding:34px 40px;border-radius:24px;background:#202c55;color:white}.hero h1{font-size:clamp(2rem,5vw,3.55rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.045em}.hero p{color:#e0e8ff;margin:0}.letters{position:absolute;right:35px;top:50%;transform:translateY(-50%) rotate(-12deg);font:italic 800 6rem Georgia;color:#a9bafa;pointer-events:none}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:32px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-size:1.2rem;font-weight:850;margin-bottom:12px}.topic{display:flex;gap:9px;align-items:center;padding:9px 10px;margin-bottom:5px;border-radius:10px;cursor:pointer}.topic:has(input:checked){background:var(--lav)}input[type=checkbox]{accent-color:var(--purple);width:18px;height:18px;flex:none}.muted{color:var(--muted);font-size:.92rem}.meta,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.pill{border-radius:30px;background:var(--lav);color:var(--purple);padding:4px 12px;font-weight:800;font-size:.88rem}.challenge{text-align:center;padding:24px 0 17px}.challenge h2{color:var(--muted);font-size:1.05rem;margin:0 0 5px}.word{font-weight:870;font-size:clamp(2.2rem,6vw,4rem);line-height:1.15;letter-spacing:-.035em;margin:8px 0;overflow-wrap:anywhere}mark{background:#dde7ff;color:inherit;border-radius:6px;padding:0 2px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:18px}.option{min-height:53px;border:1px solid var(--line);color:var(--ink);background:#f6f8ff;overflow-wrap:anywhere}.option[aria-pressed=true]{border-color:var(--purple);background:#e1eaff}.option.good{border-color:#26835e;background:#e5f7ea;color:#15553c}.option.bad{border-color:#b44c41;background:#fff0eb;color:#8e3027}.feedback{border-radius:12px;padding:13px 15px;margin-bottom:16px;background:#e5f7ea;color:#15553c}.feedback.wrong{background:#fff0eb;color:#8e3027}.feedback p{margin:3px 0 0}[hidden]{display:none!important}.layout.rules-open{grid-template-columns:220px minmax(0,1fr) 290px}aside h2{margin:0 0 12px;font-size:1.2rem}details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:750}details p{margin:8px 0;color:var(--muted)}a{color:var(--purple)}@media(max-width:930px){.layout.rules-open{grid-template-columns:220px minmax(0,1fr)}aside{grid-column:2}}@media(max-width:650px){.bar,main{padding-inline:14px}.hero{padding:26px 20px;margin-top:18px}.letters{display:none}.layout,.layout.rules-open{grid-template-columns:1fr}aside{grid-column:auto}.panel{padding:17px}.topics{display:flex;flex-wrap:wrap;gap:4px}.topic{padding:4px 7px}.brand{font-size:1rem}}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark" aria-hidden="true">Á</span>Castellano con Salma</span><button class="secondary" id="toggle" aria-expanded="false" aria-controls="rules">Consulta las reglas</button></div></header>
+<main>
+<section class="hero"><h1>Hola, Salma!</h1><p>Elige los temas y practica la ortografía del castellano.</p><span class="letters" aria-hidden="true">á í ü</span></section>
+<div class="layout" id="layout">
+<section class="panel"><fieldset><legend>Temas de práctica</legend><div class="topics" id="topics"></div></fieldset><p class="muted" id="topicNote" role="status">Puedes elegir más de un tema.</p></section>
+<section class="panel" aria-label="Ejercicio">
+<div class="meta"><span class="pill" id="category"></span><span class="muted" id="score" aria-live="polite">0 aciertos de 0</span></div>
+<div class="challenge"><h2 id="prompt"></h2><p class="word" id="word"></p></div>
+<div class="choices" id="choices" role="group" aria-labelledby="prompt"></div>
+<div class="feedback" id="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="reason"></p></div>
+<div class="actions"><button class="secondary" id="skip">Saltar ejercicio</button><button class="primary" id="check" disabled>Comprobar</button></div>
+</section>
+<aside class="panel" id="rules" hidden>
+<h2>Reglas y ejemplos</h2>
+<details open><summary>Acentuación</summary>
+<p>Localiza la sílaba que suena con más fuerza. Si es la última, la palabra es <b>aguda</b> (ca-<b>fé</b>); si es la penúltima, es <b>llana</b> (<b>lá</b>-piz); si es la antepenúltima, es <b>esdrújula</b> (<b>mú</b>-si-ca).</p>
+<ul>
+<li><b>Agudas.</b> Llevan tilde si terminan en vocal, en <b>n</b> o en <b>s</b> precedidas de vocal: <b>café</b>, <b>limón</b>, <b>compás</b>. Compara con <b>papel</b> y <b>robots</b>.</li>
+<li><b>Llanas.</b> Llevan tilde si terminan de otra forma: <b>lápiz</b>, <b>árbol</b>, <b>bíceps</b>. Compara con <b>mesa</b>, <b>joven</b> y <b>lunes</b>.</li>
+<li><b>Esdrújulas y sobresdrújulas.</b> Siempre llevan tilde: <b>música</b>, <b>cuéntamelo</b>.</li>
+</ul>
+<p>La <b>y</b> final cuenta como consonante al aplicar estas reglas, por ejemplo, en <b>caray</b>. Los monosílabos se escriben generalmente sin tilde, con excepciones como <b>tú</b> y <b>tu</b>.</p>
+</details>
+<details open><summary>Vocales abiertas y cerradas</summary>
+<p>Las abiertas son <b>a, e, o</b>. Las cerradas son <b>i, u</b>. Saber a qué grupo pertenece cada vocal te ayuda a decidir si dos vocales van juntas. Cuando hace falta tilde en español, siempre se usa el mismo signo: <b>á, é, í, ó, ú</b>.</p>
+</details>
+<details open><summary>Diptongos</summary>
+<p>Las dos vocales van en <b>la misma sílaba</b>. Para aplicar las reglas de escritura, cuentan como diptongo:</p>
+<ul><li>Una abierta y una cerrada átona, en cualquier orden: <b>ai-re</b>, <b>puer-ta</b>.</li><li>Dos cerradas distintas: <b>ciu-dad</b>, <b>rui-do</b>.</li></ul>
+<p>Si la palabra necesita tilde por las reglas generales, se escribe sobre la abierta (<b>can-ción</b>) o, si las dos son cerradas, sobre la segunda (<b>lin-güís-ti-ca</b>). Una <b>h</b> intercalada permite el diptongo, como en <b>ahu-ma-do</b>.</p>
+</details>
+<details open><summary>Hiatos</summary>
+<p>Las vocales van en <b>sílabas distintas</b>.</p>
+<ul><li><b>Dos abiertas distintas</b> o <b>dos vocales iguales</b>: <b>po-e-ta</b>, <b>le-er</b>. Aplica las reglas generales: <b>león</b> lleva tilde porque es aguda y termina en <b>n</b>.</li><li><b>Una cerrada tónica junto a una abierta</b>, en cualquier orden: <b>pa-ís</b>, <b>rí-o</b>, <b>ba-úl</b>. La cerrada lleva tilde siempre, incluso con una <b>h</b> entre las vocales, como en <b>bú-ho</b>.</li></ul>
+<p>Compara <b>cau-sa</b> con <b>ba-úl</b>. En la primera, la <b>u</b> va con la <b>a</b>. En la segunda, la <b>ú</b> suena con más fuerza y tiene su propia sílaba.</p>
+</details>
+<details><summary>Triptongos</summary><p>Tres vocales van en una sola sílaba cuando una abierta queda entre dos cerradas átonas, como <b>iái</b> en <b>cam-biáis</b>. Si hace falta tilde, va sobre la abierta.</p></details>
+<details><summary>Diéresis</summary><p>En <b>güe</b> y <b>güi</b>, los dos puntos indican que la <b>u</b> se pronuncia, como en <b>vergüenza</b> y <b>pingüino</b>. En <b>guerra</b> y <b>guitarra</b>, la <b>u</b> es muda.</p></details>
+<p class="muted"><a href="https://www.rae.es/diccionario-estudiante/docs/ortografia.pdf#page=12">Ortografía de la RAE</a></p>
+</aside>
+</div></main>
+<script>
+const labels = {accent:'Acentuación', dip:'Diptongos', hiato:'Hiatos', trip:'Triptongos', dieresis:'Diéresis', tonica:'Sílaba tónica'};
+const bank = [];
+function exercise(type, word, prompt, options, answer, reason, pair) {
+ bank.push({type,word,prompt,options:[...new Set(options)],answer,reason,pair});
+}
+const accents = [
+ ['ca-fé',1,'café','Es aguda y termina en vocal.'], ['li-món',1,'limón','Es aguda y termina en n precedida de vocal.'],
+ ['com-pás',1,'compás','Es aguda y termina en s precedida de vocal.'], ['pa-pel',1,'papél','Es aguda y termina en l.'],
+ ['re-loj',1,'relój','Es aguda y termina en j.'], ['ro-bots',1,'robóts','Es aguda y termina en s precedida de consonante.'],
+ ['ca-ray',1,'caráy','Es aguda y la y final cuenta como consonante.'], ['la-pi-ce-ro',2,'lapicéro','Es llana y termina en vocal.'],
+ ['lá-piz',0,'lápiz','Es llana y termina en z.'], ['ár-bol',0,'árbol','Es llana y termina en l.'],
+ ['cés-ped',0,'césped','Es llana y termina en d.'], ['bí-ceps',0,'bíceps','Es llana y termina en dos consonantes.'],
+ ['me-sa',0,'mésa','Es llana y termina en vocal.'], ['jo-ven',0,'jóven','Es llana y termina en n precedida de vocal.'],
+ ['lu-nes',0,'lúnes','Es llana y termina en s precedida de vocal.'], ['di-fí-cil',1,'difícil','Es llana y termina en l.'],
+ ['a-zú-car',1,'azúcar','Es llana y termina en r.'], ['mú-si-ca',0,'música','Las esdrújulas siempre llevan tilde.'],
+ ['pá-ja-ro',0,'pájaro','Las esdrújulas siempre llevan tilde.'], ['te-lé-fo-no',1,'teléfono','Las esdrújulas siempre llevan tilde.'],
+ ['mé-di-co',0,'médico','Las esdrújulas siempre llevan tilde.'], ['brú-ju-la',0,'brújula','Las esdrújulas siempre llevan tilde.'],
+ ['cuén-ta-me-lo',0,'cuéntamelo','Las sobresdrújulas siempre llevan tilde.'], ['dí-ga-me-lo',0,'dígamelo','Las sobresdrújulas siempre llevan tilde.'],
+ ['can-ción',1,'canción','Es aguda y termina en n precedida de vocal. La tilde del diptongo io va sobre la vocal abierta.'],
+ ['des-pués',1,'después','Es aguda y termina en s precedida de vocal. La tilde del diptongo ue va sobre la e.'],
+ ['pa-ís',1,'país','La í tónica está junto a una a abierta. La tilde en la í indica el hiato.'],
+ ['bú-ho',0,'búho','La ú tónica está junto a una o abierta. La h intercalada permite el hiato y la tilde se escribe en la ú.'],
+ ['ba-úl',1,'baúl','La ú tónica está junto a una a abierta. La tilde se escribe en la ú aunque la palabra termine en l.'],
+ ['o-cé-a-no',1,'océano','Es esdrújula. La é y la a son abiertas y van en sílabas distintas.']
+];
+for (const [parts, tonic, marked, rule] of accents) {
+ const syllables = parts.toLowerCase().split('-');
+ const word = syllables.join('');
+ const base = marked.normalize('NFD').replace(/\u0301/g,'').normalize('NFC');
+ const context = {musica:'Me gusta escuchar ___.', medico:'El ___ atiende a los pacientes.'};
+ exercise('accent',base,context[base] ?? '¿Cómo se escribe esta palabra?',[base,marked],word,'Se escribe «'+word+'». '+rule);
+ exercise('tonica',word,'¿Cuál es la sílaba tónica?',syllables,syllables[tonic],'En '+syllables.join('-')+', la sílaba que suena con más fuerza es «'+syllables[tonic]+'».');
+}
+const sequences = {
+ dip:[
+ ['ai-re','ai','una abierta seguida de una cerrada átona'],['puer-ta','ue','una cerrada átona seguida de una abierta'],
+ ['cau-sa','au','una abierta seguida de una cerrada átona'],['nie-ve','ie','una cerrada átona seguida de una abierta'],
+ ['bai-le','ai','una abierta seguida de una cerrada átona'],['jau-la','au','una abierta seguida de una cerrada átona'],
+ ['pei-ne','ei','una abierta seguida de una cerrada átona'],['ciu-dad','iu','dos cerradas distintas'],
+ ['rui-do','ui','dos cerradas distintas'],['can-ción','ió','una cerrada átona seguida de una abierta'],
+ ['cuen-to','ue','una cerrada átona seguida de una abierta'],['pei-na-do','ei','una abierta seguida de una cerrada átona']
+ ],
+ hiato:[
+ ['po-e-ta','oe','dos abiertas distintas'],['te-a-tro','ea','dos abiertas distintas'],['le-er','ee','dos vocales iguales'],
+ ['co-o-pe-rar','oo','dos vocales iguales'],['pa-ís','aí','una abierta junto a una cerrada tónica'],
+ ['rí-o','ío','una cerrada tónica junto a una abierta'],['ba-úl','aú','una abierta junto a una cerrada tónica'],
+ ['bú-ho','úho','una cerrada tónica junto a una abierta, con una h intercalada'],
+ ['le-ón','eó','dos abiertas distintas'],['ma-re-a','ea','dos abiertas distintas'],
+ ['ma-íz','aí','una abierta junto a una cerrada tónica'],['o-cé-a-no','éa','dos abiertas distintas']
+ ],
+ trip:[['cam-biáis','iái','una vocal abierta entre dos cerradas átonas'],['a-ve-ri-guáis','uái','una vocal abierta entre dos cerradas átonas'],['lim-piáis','iái','una vocal abierta entre dos cerradas átonas'],['a-pre-ciáis','iái','una vocal abierta entre dos cerradas átonas'],['con-fiáis','iái','una vocal abierta entre dos cerradas átonas'],['es-tu-diáis','iái','una vocal abierta entre dos cerradas átonas']]
+};
+for (const [type, rows] of Object.entries(sequences)) {
+ for (const [parts, pair, pattern] of rows) {
+  const word = parts.replaceAll('-','');
+  const boundary = pair[0]+'-'+pair.slice(1);
+  const classification = {dip:'Diptongo',hiato:'Hiato',trip:'Triptongo'}[type];
+  const reason = 'En '+parts+' hay '+pattern+'. Los sonidos marcados '+(type==='hiato'?'van en sílabas distintas.':'van en la misma sílaba.');
+  exercise(type,word,'¿Qué forman las vocales marcadas?',['Diptongo','Hiato','Triptongo'],classification,reason,pair);
+  const distractor = type==='hiato' ? parts.replace(boundary,pair) : parts.replace(pair,boundary);
+  exercise(type,word,'¿Cómo se separa esta palabra en sílabas?',[parts,distractor],parts,reason,pair);
+ }
+}
+for (const [base,marked,audible] of [
+ ['pinguino','pingüino',true],['verguenza','vergüenza',true],['paraguero','paragüero',true],['cigueña','cigüeña',true],
+ ['bilingue','bilingüe',true],['aguita','agüita',true],['guerra','güerra',false],['guitarra','güitarra',false],
+ ['guiso','güiso',false],['manguera','mangüera',false],['juguete','jugüete',false],['hoguera','hogüera',false]
+]) {
+ const answer = audible ? marked : base;
+ exercise('dieresis',base,'¿Cómo se escribe esta palabra?',[base,marked],answer,'Se escribe «'+answer+'». '+(audible?'La diéresis indica que la u se pronuncia.':'La u es muda y se escribe sin diéresis.'));
+}
+
+const el = id => document.getElementById(id);
+function shuffle(items) {
+ const result = [...items];
+ for (let i=result.length-1;i>0;i--) {
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+const active = new Set(Object.keys(labels));
+let pool=[], current, selected, graded=false, total=0, correct=0;
+for (const [id,label] of Object.entries(labels)) {
+ const row=document.createElement('label');
+ row.className='topic';
+ const input=document.createElement('input');
+ input.type='checkbox';
+ input.checked=true;
+ row.append(input,label);
+ el('topics').append(row);
+ input.addEventListener('change',()=>{
+  if (!input.checked && active.size===1) {
+   input.checked=true;
+   el('topicNote').textContent='Deja al menos un tema seleccionado.';
+   return;
+  }
+  if (input.checked) active.add(id);
+  else active.delete(id);
+  el('topicNote').textContent='Puedes elegir más de un tema.';
+  pool=[];
+  if (!active.has(current.type)) next();
+ });
+}
+function next() {
+ if (!pool.length) {
+  pool=shuffle(bank.filter(item=>active.has(item.type)));
+  if (pool.at(-1)?.word===current?.word && pool.length>1) pool.unshift(pool.pop());
+ }
+ const alternatives=pool.filter(item=>item.word!==current?.word);
+ const item=alternatives.at(-1) ?? pool.at(-1);
+ pool.splice(pool.indexOf(item),1);
+ current=item;
+ selected=undefined;
+ graded=false;
+ el('category').textContent=current.prompt.startsWith('¿Qué forman') ? 'Encuentro de vocales' : labels[current.type];
+ el('prompt').textContent=current.prompt;
+ el('word').textContent=current.word;
+ if(current.pair) {
+  const start=current.word.indexOf(current.pair);
+  const mark=document.createElement('mark');
+  mark.textContent=current.pair;
+  el('word').replaceChildren(current.word.slice(0,start),mark,current.word.slice(start+current.pair.length));
+ }
+ el('choices').replaceChildren();
+ for(const option of shuffle(current.options)) {
+  const button=document.createElement('button');
+  button.className='option';
+  button.textContent=option;
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>{
+   if(graded) return;
+   selected=option;
+   for(const choice of el('choices').children) choice.setAttribute('aria-pressed',String(choice===button));
+   el('check').disabled=false;
+  });
+  el('choices').append(button);
+ }
+ el('feedback').hidden=true;
+ el('skip').hidden=false;
+ el('check').textContent='Comprobar';
+ el('check').disabled=true;
+}
+function advance() {
+ next();
+ el('choices').firstElementChild.focus();
+}
+el('skip').addEventListener('click',advance);
+el('check').addEventListener('click',()=>{
+ if(graded) {advance();return;}
+ if(selected===undefined) return;
+ graded=true;
+ total++;
+ const ok=selected===current.answer;
+ if(ok) correct++;
+ el('score').textContent=correct+' aciertos de '+total;
+ for(const choice of el('choices').children) {
+  choice.disabled=true;
+  if(choice.textContent===current.answer) choice.classList.add('good');
+  else if(choice.textContent===selected) choice.classList.add('bad');
+ }
+ el('verdict').textContent=ok?'¡Muy bien!':'La respuesta correcta es «'+current.answer+'».';
+ el('reason').textContent=current.reason;
+ el('feedback').classList.toggle('wrong',!ok);
+ el('feedback').hidden=false;
+ el('skip').hidden=true;
+ el('check').textContent='Siguiente ejercicio';
+});
+el('toggle').addEventListener('click',()=>{
+ const show=el('rules').hidden;
+ el('rules').hidden=!show;
+ el('layout').classList.toggle('rules-open',show);
+ el('toggle').setAttribute('aria-expanded',String(show));
+ el('toggle').textContent=show?'Oculta las reglas':'Consulta las reglas';
+ if(show && matchMedia('(max-width: 930px)').matches) el('rules').scrollIntoView({block:'nearest'});
+});
+next();
+</script></body></html>
